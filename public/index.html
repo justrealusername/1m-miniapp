@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>1М — Рекс</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+  --bg: #140B2D;
+  --card: #1F1447;
+  --gold: #D4AF37;
+  --text: #F3F1FF;
+  --muted: #A89BD6;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding-bottom: 120px;
+}
+
+/* HEADER */
+.brand {
+  text-align: center;
+  padding: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+/* HERO */
+.hero {
+  background: var(--card);
+  border-radius: 24px;
+  margin: 0 16px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(212,175,55,0.15);
+}
+
+.hero img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.hero-content {
+  padding: 18px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  background: rgba(212,175,55,0.15);
+  color: var(--gold);
+  border-radius: 20px;
+  font-size: 12px;
+  border: 1px solid var(--gold);
+}
+
+/* SECTIONS */
+.section {
+  background: var(--card);
+  margin: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+.section-title {
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* PROGRESS */
+.progress-bar {
+  height: 10px;
+  background: #2A1F59;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(90deg, #D4AF37, #FFD700);
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* DONATION */
+.donation {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* STORY */
+.history {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+/* PAW BUTTON */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  background: linear-gradient(180deg, transparent, #140B2D);
+}
+
+.paw-button {
+  width: 100%;
+  padding: 18px;
+  font-size: 16px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(135deg, #D4AF37, #FFD700);
+  color: #140B2D;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(212,175,55,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.paw {
+  font-size: 20px;
+}
+
+.paw-button:active {
+  transform: scale(0.97);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">1М • Благотворительный приют</div>
+
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16">
+    <div class="hero-content">
+      <div class="name">Рекс, 3 года</div>
+      <div class="subtitle">Спасён с трассы • Нужна операция</div>
+      <div class="status">Срочный сбор</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Прогресс помощи</div>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="small">8 200 ₽ из 12 000 ₽</div>
+    <div class="small">Помогли 34 мецената</div>
+
+    <div class="donation">✨ Иван — 500 ₽</div>
+    <div class="donation">✨ Мария — 1 000 ₽</div>
+    <div class="donation">✨ Аноним — 300 ₽</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Медицинская карта</div>
+    <div class="small">Диагноз: повреждение лапы</div>
+    <div class="small">Назначено: операция + курс терапии</div>
+    <div class="small">Осмотр: 14 февраля 2026</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">История</div>
+    <div class="history">
+      Рекса нашли на трассе в тяжёлом состоянии.
+      Он постепенно начал доверять людям.
+      Сейчас ему нужна операция, чтобы снова бегать.
+      Вы можете стать частью его новой жизни.
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-bar">
+  <button class="paw-button" onclick="donate()">
+    <span class="paw">🐾</span>
+    Покормить Рекса
+    <span class="paw">🐾</span>
+  </button>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+function donate() {
+  alert("Здесь подключим создание инвойса CryptoBot");
+}
+</script>
+
+</body>
+</html>
